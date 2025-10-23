@@ -1,0 +1,33 @@
+{
+  "ADM": [
+    "Administrative",
+    "Economic",
+    "Expansion",
+    "Humanist",
+    "Infrastructure",
+    "Innovative",
+    "Religious"
+  ],
+  "DIP": [
+    "Court",
+    "Diplomatic",
+    "Espionage",
+    "Exploration",
+    "Influence",
+    "Maritime",
+    "Trade"
+  ],
+  "MIL": [
+    "Aristocratic",
+    "Defensive",
+    "Divine",
+    "Horde",
+    "Indigenous",
+    "Mercenary",
+    "Naval",
+    "Offensive",
+    "Plutocratic",
+    "Quality",
+    "Quantity"
+  ]
+}
