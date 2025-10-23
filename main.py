@@ -74,7 +74,7 @@ async def get_next_idea(request: IdeaRequest):
         if not any(idea['name'] == "Divine" for idea in available_ideas):
             divine_idea = next((idea for idea in ALL_IDEAS if idea['name'] == "Divine"), None)
             if divine_idea: available_ideas.append(divine_idea)
-    elif request.government_type == "native":
+    elif request.government_type == "indigenous":
         available_ideas = [idea for idea in available_ideas if idea['name'] != "Aristocratic"]
         # Ensure Indigenous is available if it exists in ALL_IDEAS
         if not any(idea['name'] == "Indigenous" for idea in available_ideas):

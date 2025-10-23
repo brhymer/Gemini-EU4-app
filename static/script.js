@@ -1,4 +1,3 @@
-console.log("Script loaded and running!");
 let acceptedIdeas = [];
 let currentSuggestion = null;
 
@@ -9,7 +8,6 @@ const isLandlockedCheckbox = document.getElementById('is-landlocked');
 const governmentTypeRadios = document.querySelectorAll('input[name="government_type"]');
 
 async function getNextIdea(currentIdeas, isLandlocked, governmentType) {
-    console.log("getNextIdea called with:", currentIdeas, "Landlocked:", isLandlocked, "Government Type:", governmentType);
     try {
         const response = await fetch('/api/next_idea', {
             method: 'POST',
@@ -18,14 +16,12 @@ async function getNextIdea(currentIdeas, isLandlocked, governmentType) {
             },
             body: JSON.stringify({ accepted_ideas: currentIdeas, is_landlocked: isLandlocked, government_type: governmentType }),
         });
-        console.log("Fetch response received:", response);
         if (!response.ok) {
             const error = await response.json();
             console.error("API Error response:", error);
             return { error: error.detail || 'Failed to get next idea' };
         }
         const data = await response.json();
-        console.log("API Response JSON:", data);
         return data;
     } catch (error) {
         console.error("Error fetching next idea (catch block):", error);
@@ -38,7 +34,7 @@ function render() {
     acceptedIdeasList.innerHTML = '';
     acceptedIdeas.forEach(idea => {
         const li = document.createElement('li');
-        li.textContent = `${idea.slot_unlock_text ? idea.slot_unlock_text + ': ' : ''}${idea.name} (${idea.category})`;
+        li.innerHTML = `${idea.slot_unlock_text ? '<strong>' + idea.slot_unlock_text + '</strong>: ' : ''}${idea.name} (${idea.category})`;
         acceptedIdeasList.appendChild(li);
     });
 
@@ -48,7 +44,7 @@ function render() {
         nextIdeaBtn.disabled = true;
     } else if (currentSuggestion) {
         console.log("API Response:", currentSuggestion);
-        newIdeaDisplay.textContent = `${currentSuggestion.slot_unlock_text ? currentSuggestion.slot_unlock_text + ': ' : ''}${currentSuggestion.name} (${currentSuggestion.category})`;
+        newIdeaDisplay.innerHTML = `${currentSuggestion.slot_unlock_text ? '<strong>' + currentSuggestion.slot_unlock_text + '</strong>: ' : ''}${currentSuggestion.name} (${currentSuggestion.category})`;
     } else {
         newIdeaDisplay.textContent = 'Initializing...';
     }
