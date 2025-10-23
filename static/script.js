@@ -5,16 +5,18 @@ let currentSuggestion = null;
 const newIdeaDisplay = document.getElementById('new-idea-display');
 const acceptedIdeasList = document.getElementById('accepted-ideas-list');
 const nextIdeaBtn = document.getElementById('next-idea-btn');
+const isLandlockedCheckbox = document.getElementById('is-landlocked');
+const governmentTypeRadios = document.querySelectorAll('input[name="government_type"]');
 
-async function getNextIdea(currentIdeas) {
-    console.log("getNextIdea called with:", currentIdeas);
+async function getNextIdea(currentIdeas, isLandlocked, governmentType) {
+    console.log("getNextIdea called with:", currentIdeas, "Landlocked:", isLandlocked, "Government Type:", governmentType);
     try {
         const response = await fetch('/api/next_idea', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: JSON.stringify({ accepted_ideas: currentIdeas }),
+            body: JSON.stringify({ accepted_ideas: currentIdeas, is_landlocked: isLandlocked, government_type: governmentType }),
         });
         console.log("Fetch response received:", response);
         if (!response.ok) {
@@ -56,12 +58,30 @@ nextIdeaBtn.addEventListener('click', async () => {
     if (currentSuggestion && !currentSuggestion.error) {
         acceptedIdeas.push(currentSuggestion);
     }
-    currentSuggestion = await getNextIdea(acceptedIdeas);
+    const selectedGovernmentType = document.querySelector('input[name="government_type"]:checked').value;
+    currentSuggestion = await getNextIdea(acceptedIdeas, isLandlockedCheckbox.checked, selectedGovernmentType);
     render();
+});
+
+isLandlockedCheckbox.addEventListener('change', async () => {
+    acceptedIdeas = []; // Reset accepted ideas when landlocked status changes
+    const selectedGovernmentType = document.querySelector('input[name="government_type"]:checked').value;
+    currentSuggestion = await getNextIdea(acceptedIdeas, isLandlockedCheckbox.checked, selectedGovernmentType);
+    render();
+});
+
+governmentTypeRadios.forEach(radio => {
+    radio.addEventListener('change', async () => {
+        acceptedIdeas = []; // Reset accepted ideas when government type changes
+        const selectedGovernmentType = document.querySelector('input[name="government_type"]:checked').value;
+        currentSuggestion = await getNextIdea(acceptedIdeas, isLandlockedCheckbox.checked, selectedGovernmentType);
+        render();
+    });
 });
 
 // Initial load
 document.addEventListener('DOMContentLoaded', async () => {
-    currentSuggestion = await getNextIdea([]);
+    const selectedGovernmentType = document.querySelector('input[name="government_type"]:checked').value;
+    currentSuggestion = await getNextIdea([], isLandlockedCheckbox.checked, selectedGovernmentType);
     render();
 });

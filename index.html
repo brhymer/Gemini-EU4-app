@@ -9,6 +9,25 @@
 <body>
     <div id="container">
         <h1>EU4 Idea Group Randomizer</h1>
+        <div id="landlocked-toggle">
+            <input type="checkbox" id="is-landlocked">
+            <label for="is-landlocked">Landlocked Nation</label>
+        </div>
+
+        <div id="government-type-selection">
+            <h3>Government Type:</h3>
+            <input type="radio" id="gov-monarchy" name="government_type" value="monarchy" checked>
+            <label for="gov-monarchy">Monarchy</label><br>
+            <input type="radio" id="gov-republic-plutocracy" name="government_type" value="republic_plutocracy">
+            <label for="gov-republic-plutocracy">Republic/Plutocracy</label><br>
+            <input type="radio" id="gov-theocracy" name="government_type" value="theocracy">
+            <label for="gov-theocracy">Theocracy</label><br>
+            <input type="radio" id="gov-native" name="government_type" value="native">
+            <label for="gov-native">Native</label><br>
+            <input type="radio" id="gov-horde" name="government_type" value="horde">
+            <label for="gov-horde">Horde</label>
+        </div>
+
         <h2>Next Suggested Idea</h2>
         <div id="new-idea-display">Loading...</div>
         <button id="next-idea-btn">Accept and Get Next Idea</button>
